@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekha & Manoj – Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Noto+Sans+Kannada:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#06020f;overflow-x:hidden;font-family:'Cormorant Garamond',Georgia,serif}
+
+/* ─── INTRO SCREEN ─── */
+#intro{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#1a0a00 0%,#06020f 70%)}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+#stars{position:absolute;inset:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,2s) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:0.1;transform:scale(0.8)}to{opacity:0.9;transform:scale(1.2)}}
+
+/* ─── TRADITIONAL INTRO ELEMENTS ─── */
+
+/* Om symbol at top */
+.om-symbol{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:clamp(28px,5vw,44px);color:rgba(247,216,122,0.85);text-shadow:0 0 30px rgba(247,216,122,0.7),0 0 60px rgba(247,186,60,0.4);animation:omPulse 3s ease-in-out infinite;z-index:6;letter-spacing:0.05em}
+@keyframes omPulse{0%,100%{opacity:0.7;text-shadow:0 0 20px rgba(247,216,122,0.5)}50%{opacity:1;text-shadow:0 0 50px rgba(247,216,122,1),0 0 80px rgba(247,186,60,0.6)}}
+
+/* Ganesha SVG at top center */
+.ganesha-wrap{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;opacity:0;transition:opacity 1s ease;text-align:center}
+.ganesha-wrap.show{opacity:1}
+.ganesha-label{font-family:'Noto Sans Kannada',sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(247,216,122,0.6);margin-top:4px;display:block}
+
+/* Rangoli top border */
+.rangoli-top{position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#c90,#f7d87a,#e86a2e,#c90,#e8a0b4,#f7d87a,#c90);z-index:6;opacity:0.8}
+.rangoli-bottom{position:absolute;bottom:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#c90,#f7d87a,#e86a2e,#c90,#e8a0b4,#f7d87a,#c90);z-index:6;opacity:0.8}
+
+/* Decorative corner motifs */
+.corner{position:absolute;z-index:6;width:80px;height:80px;opacity:0.65}
+.corner.tl{top:10px;left:10px}
+.corner.tr{top:10px;right:10px;transform:scaleX(-1)}
+.corner.bl{bottom:10px;left:10px;transform:scaleY(-1)}
+.corner.br{bottom:10px;right:10px;transform:scale(-1)}
+
+/* Diya flames on sides */
+.diya-left,.diya-right{position:absolute;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:18px}
+.diya-left{left:clamp(8px,3vw,40px)}
+.diya-right{right:clamp(8px,3vw,40px)}
+
+/* Marigold garland top */
+.garland{position:absolute;top:0;left:0;right:0;z-index:5;pointer-events:none;overflow:hidden;height:90px}
+
+/* Floating flowers */
+@keyframes floatFlower{0%{transform:translateY(-30px) rotate(0deg);opacity:0}10%{opacity:0.7}85%{opacity:0.4}100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.flower{position:fixed;pointer-events:none;z-index:3;animation:floatFlower linear infinite;font-size:16px}
+
+/* Center hero */
+#hero{position:relative;z-index:5;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.bless-sanskrit{font-family:'Noto Sans Kannada','Cormorant Garamond',serif;font-size:clamp(13px,2vw,18px);color:rgba(247,216,122,0.75);letter-spacing:0.08em;opacity:0;transform:translateY(-10px);transition:opacity 0.9s ease,transform 0.9s ease;margin-bottom:14px;text-shadow:0 0 20px rgba(247,216,122,0.4)}
+.hero-line{overflow:hidden}
+.hero-names{font-family:'Cinzel',serif;font-size:clamp(36px,7vw,88px);font-weight:700;color:#f7d87a;letter-spacing:0.08em;display:block;opacity:0;transform:translateY(60px);transition:opacity 1s ease,transform 1s ease;text-shadow:0 0 60px rgba(247,216,122,0.5),0 0 120px rgba(247,216,122,0.2)}
+.hero-amp{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,9vw,110px);font-weight:300;font-style:italic;color:#e8a0b4;display:block;opacity:0;transform:scale(0.5);transition:opacity 0.8s ease,transform 0.8s ease;text-shadow:0 0 40px rgba(232,160,180,0.6)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,2.5vw,24px);font-style:italic;color:rgba(247,216,122,0.8);letter-spacing:0.18em;opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease;margin-top:8px}
+.hero-date{font-family:'Cinzel',serif;font-size:clamp(10px,1.8vw,15px);letter-spacing:0.35em;color:rgba(201,160,74,0.7);opacity:0;transition:opacity 1s ease;margin-top:22px}
+
+/* Bottom traditional strip */
+.trad-strip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity 1s ease;white-space:nowrap}
+.trad-strip.show{opacity:1}
+.trad-icon{font-size:20px}
+.trad-text{font-family:'Noto Sans Kannada',sans-serif;font-size:clamp(11px,1.8vw,14px);color:rgba(247,216,122,0.65);letter-spacing:0.1em}
+
+/* Animated ring */
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(247,216,122,0.15);animation:expandRing var(--dur,4s) ease-out infinite;animation-delay:var(--del,0s);pointer-events:none}
+@keyframes expandRing{0%{transform:scale(0.3);opacity:0.6}100%{transform:scale(3);opacity:0}}
+
+/* ─── TRANSITION OVERLAY ─── */
+#curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex}
+.curtain-l,.curtain-r{flex:1;background:#06020f;transform:scaleX(0);transform-origin:center}
+.curtain-l{transform-origin:left}
+.curtain-r{transform-origin:right}
+#curtain.close .curtain-l{animation:curtClose 0.7s cubic-bezier(0.77,0,0.18,1) forwards}
+#curtain.close .curtain-r{animation:curtClose 0.7s cubic-bezier(0.77,0,0.18,1) forwards 0.05s}
+#curtain.open .curtain-l{animation:curtOpen 0.8s cubic-bezier(0.77,0,0.18,1) forwards}
+#curtain.open .curtain-r{animation:curtOpen 0.8s cubic-bezier(0.77,0,0.18,1) forwards 0.05s}
+@keyframes curtClose{to{transform:scaleX(1)}}
+@keyframes curtOpen{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ─── INVITATION PAGE ─── */
+#page{display:none;min-height:100vh;background:#06020f;position:relative;overflow:hidden}
+#page.visible{display:block}
+
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:0.35}
+.orb1{width:500px;height:500px;background:#4a1060;top:-100px;left:-150px}
+.orb2{width:400px;height:400px;background:#1a0a40;top:30%;right:-100px}
+.orb3{width:600px;height:600px;background:#3d0a1a;bottom:-150px;left:50%;transform:translateX(-50%)}
+
+#page-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+#card-wrap{position:relative;z-index:2;display:flex;justify-content:center;padding:50px 20px 60px}
+
+.card{max-width:640px;width:100%;background:linear-gradient(160deg,#1e0d28 0%,#120820 40%,#1a0a10 100%);border:1px solid rgba(201,160,74,0.3);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(201,160,74,0.1),0 40px 100px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.05)}
+
+.card::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(201,160,74,0.6),transparent 40%,transparent 60%,rgba(232,160,180,0.4));border-radius:inherit;z-index:0;pointer-events:none}
+.card::after{content:'';position:absolute;inset:1px;background:inherit;z-index:0;pointer-events:none}
+
+.card-inner{position:relative;z-index:1;padding:64px 72px 56px;text-align:center}
+
+/* Card decorative top - Ganesha + Om */
+.card-top-deity{text-align:center;margin-bottom:18px;opacity:0;transform:translateY(-10px);transition:opacity 0.8s ease,transform 0.8s ease}
+.card-om{font-size:28px;color:#f7d87a;text-shadow:0 0 20px rgba(247,216,122,0.6);display:block;margin-bottom:4px}
+.card-deity-text{font-family:'Noto Sans Kannada',sans-serif;font-size:12px;letter-spacing:0.15em;color:rgba(247,216,122,0.6)}
+
+/* Gold line */
+.gold-rule{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(201,160,74,0.6),rgba(201,160,74,0.9),rgba(201,160,74,0.6),transparent);margin:0 0 28px}
+
+.tag-line{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.5em;color:rgba(201,160,74,0.7);text-transform:uppercase;margin-bottom:16px}
+.bless-text{font-size:15px;font-style:italic;color:rgba(240,220,180,0.65);line-height:1.8;margin-bottom:24px}
+
+.name-block{margin:8px 0}
+.bride-name,.groom-name{font-family:'Cinzel',serif;font-size:clamp(30px,5vw,52px);font-weight:600;color:#f7d87a;letter-spacing:0.05em;display:block;text-shadow:0 0 30px rgba(247,216,122,0.3)}
+.card-amp{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,72px);font-weight:300;font-style:italic;color:#e8a0b4;display:block;margin:2px 0;text-shadow:0 0 20px rgba(232,160,180,0.4);line-height:1}
+
+.mandala-wrap{margin:28px auto;display:flex;align-items:center;justify-content:center;gap:16px}
+.mandala-line{flex:1;height:0.5px;background:linear-gradient(to right,transparent,rgba(201,160,74,0.5))}
+.mandala-line.rev{background:linear-gradient(to left,transparent,rgba(201,160,74,0.5))}
+
+/* Kalash decoration in card */
+.kalash-row{display:flex;justify-content:center;gap:32px;margin:16px 0 8px;font-size:22px;opacity:0.75}
+
+.events-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.ev{border:0.5px solid rgba(201,160,74,0.25);padding:20px 16px;position:relative;overflow:hidden;background:rgba(255,255,255,0.03)}
+.ev::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,rgba(201,160,74,0.8),rgba(232,160,180,0.8))}
+.ev-icon{font-size:22px;margin-bottom:8px;display:block}
+.ev-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.4em;color:rgba(201,160,74,0.7);text-transform:uppercase;margin-bottom:6px}
+.ev-title{font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:#f7d87a;margin-bottom:8px}
+.ev-date{font-size:14px;color:rgba(240,220,180,0.8);font-style:italic;line-height:1.5}
+.ev-time{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.2em;color:rgba(201,160,74,0.8);margin-top:6px}
+
+.venue-block{border:0.5px solid rgba(201,160,74,0.2);padding:24px;margin:0 0 32px;background:rgba(255,255,255,0.02);position:relative}
+.venue-block::after{content:'VENUE';position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#120820;padding:0 12px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:0.5em;color:rgba(201,160,74,0.7)}
+.venue-name{font-family:'Cinzel',serif;font-size:20px;font-weight:600;color:#f7d87a;margin-bottom:4px}
+.venue-city{font-size:14px;color:rgba(240,220,180,0.6);font-style:italic;margin-bottom:14px}
+.map-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.25em;color:#f7d87a;text-decoration:none;border:0.5px solid rgba(201,160,74,0.5);padding:9px 22px;background:rgba(201,160,74,0.06);transition:all 0.3s;text-transform:uppercase}
+.map-btn:hover{background:rgba(201,160,74,0.15);border-color:rgba(201,160,74,0.9)}
+
+.footer-msg{font-size:14px;font-style:italic;color:rgba(240,220,180,0.5);line-height:1.9;margin-top:8px}
+
+/* Card blessing footer in Sanskrit */
+.card-footer-deity{text-align:center;margin-top:20px;font-family:'Noto Sans Kannada',sans-serif;font-size:12px;color:rgba(247,216,122,0.45);letter-spacing:0.1em}
+
+@keyframes floatPetal{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:0.6}90%{opacity:0.3}100%{transform:translateY(120vh) rotate(720deg);opacity:0}}
+.petal{position:fixed;pointer-events:none;z-index:3;animation:floatPetal linear infinite}
+
+.card-inner>*{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.card-inner.animated>*{opacity:1;transform:translateY(0)}
+.card-inner.animated>*:nth-child(1){transition-delay:0.05s}
+.card-inner.animated>*:nth-child(2){transition-delay:0.15s}
+.card-inner.animated>*:nth-child(3){transition-delay:0.3s}
+.card-inner.animated>*:nth-child(4){transition-delay:0.45s}
+.card-inner.animated>*:nth-child(5){transition-delay:0.6s}
+.card-inner.animated>*:nth-child(6){transition-delay:0.75s}
+.card-inner.animated>*:nth-child(7){transition-delay:0.9s}
+.card-inner.animated>*:nth-child(8){transition-delay:1.05s}
+.card-inner.animated>*:nth-child(9){transition-delay:1.2s}
+.card-inner.animated>*:nth-child(10){transition-delay:1.35s}
+.card-inner.animated>*:nth-child(11){transition-delay:1.5s}
+.card-inner.animated>*:nth-child(12){transition-delay:1.65s}
+
+@media(max-width:520px){
+  .card-inner{padding:44px 28px 40px}
+  .events-grid{grid-template-columns:1fr}
+  .diya-left,.diya-right{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ INTRO ═══════════════ -->
+<div id="intro">
+  <canvas id="fw"></canvas>
+  <div id="stars"></div>
+
+  <!-- Decorative border strips -->
+  <div class="rangoli-top"></div>
+  <div class="rangoli-bottom"></div>
+
+  <!-- Om at top -->
+  <div class="om-symbol">🕉</div>
+
+  <!-- Ganesha SVG -->
+  <div class="ganesha-wrap" id="ganeshaWrap">
+    <svg width="70" height="80" viewBox="0 0 70 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ganesha simplified symbolic form -->
+      <!-- Crown/Mukut -->
+      <path d="M25 18 L35 4 L45 18" stroke="rgba(247,216,122,0.9)" stroke-width="1.5" fill="rgba(247,216,122,0.15)"/>
+      <circle cx="35" cy="4" r="3" fill="rgba(247,216,122,0.8)"/>
+      <circle cx="25" cy="18" r="2" fill="rgba(232,160,180,0.7)"/>
+      <circle cx="45" cy="18" r="2" fill="rgba(232,160,180,0.7)"/>
+      <!-- Head -->
+      <ellipse cx="35" cy="32" rx="14" ry="13" fill="rgba(247,216,122,0.12)" stroke="rgba(247,216,122,0.7)" stroke-width="1"/>
+      <!-- Big ears -->
+      <ellipse cx="17" cy="30" rx="7" ry="9" fill="rgba(247,216,122,0.08)" stroke="rgba(247,216,122,0.5)" stroke-width="0.8"/>
+      <ellipse cx="53" cy="30" rx="7" ry="9" fill="rgba(247,216,122,0.08)" stroke="rgba(247,216,122,0.5)" stroke-width="0.8"/>
+      <!-- Eyes -->
+      <circle cx="29" cy="28" r="2.2" fill="rgba(247,216,122,0.9)"/>
+      <circle cx="41" cy="28" r="2.2" fill="rgba(247,216,122,0.9)"/>
+      <circle cx="29.5" cy="28" r="1" fill="#06020f"/>
+      <circle cx="41.5" cy="28" r="1" fill="#06020f"/>
+      <!-- Bindi -->
+      <circle cx="35" cy="24" r="2" fill="rgba(232,160,180,0.9)"/>
+      <!-- Trunk curled right -->
+      <path d="M35 36 Q28 44 30 52 Q32 58 38 56" stroke="rgba(247,216,122,0.8)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Tusk -->
+      <path d="M42 36 Q50 42 48 50" stroke="rgba(247,216,122,0.7)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Body -->
+      <ellipse cx="35" cy="66" rx="16" ry="12" fill="rgba(247,216,122,0.08)" stroke="rgba(247,216,122,0.4)" stroke-width="0.8"/>
+      <!-- Arms -->
+      <path d="M20 58 Q12 52 14 44" stroke="rgba(247,216,122,0.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M50 58 Q58 52 56 44" stroke="rgba(247,216,122,0.5)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <!-- Modak in left hand -->
+      <circle cx="13" cy="43" r="4" fill="rgba(232,160,180,0.4)" stroke="rgba(232,160,180,0.7)" stroke-width="0.8"/>
+      <!-- Lotus in right hand -->
+      <path d="M57 40 Q60 36 57 34 Q54 36 57 40" fill="rgba(232,160,180,0.5)"/>
+    </svg>
+    <span class="ganesha-label">ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ</span>
+  </div>
+
+  <!-- Corner motifs -->
+  <svg class="corner tl" viewBox="0 0 80 80" fill="none"><path d="M5 5 L5 40 Q5 5 40 5Z" fill="rgba(201,160,74,0.15)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><path d="M5 5 L35 5 Q5 5 5 35Z" fill="rgba(232,160,180,0.1)" stroke="rgba(232,160,180,0.4)" stroke-width="0.5"/><circle cx="5" cy="5" r="4" fill="rgba(247,216,122,0.6)"/><circle cx="20" cy="5" r="2" fill="rgba(232,160,180,0.5)"/><circle cx="5" cy="20" r="2" fill="rgba(232,160,180,0.5)"/><path d="M8 8 Q25 10 30 8" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/><path d="M8 8 Q10 25 8 30" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/></svg>
+  <svg class="corner tr" viewBox="0 0 80 80" fill="none"><path d="M5 5 L5 40 Q5 5 40 5Z" fill="rgba(201,160,74,0.15)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><path d="M5 5 L35 5 Q5 5 5 35Z" fill="rgba(232,160,180,0.1)" stroke="rgba(232,160,180,0.4)" stroke-width="0.5"/><circle cx="5" cy="5" r="4" fill="rgba(247,216,122,0.6)"/><circle cx="20" cy="5" r="2" fill="rgba(232,160,180,0.5)"/><circle cx="5" cy="20" r="2" fill="rgba(232,160,180,0.5)"/><path d="M8 8 Q25 10 30 8" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/><path d="M8 8 Q10 25 8 30" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/></svg>
+  <svg class="corner bl" viewBox="0 0 80 80" fill="none"><path d="M5 5 L5 40 Q5 5 40 5Z" fill="rgba(201,160,74,0.15)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><path d="M5 5 L35 5 Q5 5 5 35Z" fill="rgba(232,160,180,0.1)" stroke="rgba(232,160,180,0.4)" stroke-width="0.5"/><circle cx="5" cy="5" r="4" fill="rgba(247,216,122,0.6)"/><circle cx="20" cy="5" r="2" fill="rgba(232,160,180,0.5)"/><circle cx="5" cy="20" r="2" fill="rgba(232,160,180,0.5)"/><path d="M8 8 Q25 10 30 8" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/><path d="M8 8 Q10 25 8 30" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/></svg>
+  <svg class="corner br" viewBox="0 0 80 80" fill="none"><path d="M5 5 L5 40 Q5 5 40 5Z" fill="rgba(201,160,74,0.15)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><path d="M5 5 L35 5 Q5 5 5 35Z" fill="rgba(232,160,180,0.1)" stroke="rgba(232,160,180,0.4)" stroke-width="0.5"/><circle cx="5" cy="5" r="4" fill="rgba(247,216,122,0.6)"/><circle cx="20" cy="5" r="2" fill="rgba(232,160,180,0.5)"/><circle cx="5" cy="20" r="2" fill="rgba(232,160,180,0.5)"/><path d="M8 8 Q25 10 30 8" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/><path d="M8 8 Q10 25 8 30" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/></svg>
+
+  <!-- Diya candles on sides -->
+  <div class="diya-left">
+    <svg width="28" height="44" viewBox="0 0 28 44"><ellipse cx="14" cy="36" rx="11" ry="6" fill="rgba(201,130,40,0.5)" stroke="rgba(201,160,74,0.6)" stroke-width="0.8"/><path d="M5 36 Q7 28 14 26 Q21 28 23 36Z" fill="rgba(201,100,30,0.4)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><ellipse cx="14" cy="27" rx="6" ry="3" fill="rgba(247,186,60,0.3)"/><path d="M14 24 Q12 16 14 6 Q16 16 14 24Z" fill="rgba(255,160,40,0.8)" filter="blur(1px)"/><ellipse cx="14" cy="8" rx="3" ry="6" fill="rgba(255,200,80,0.9)"/><ellipse cx="14" cy="6" rx="1.5" ry="2" fill="white" opacity="0.7"/></svg>
+    <svg width="28" height="44" viewBox="0 0 28 44"><ellipse cx="14" cy="36" rx="11" ry="6" fill="rgba(201,130,40,0.5)" stroke="rgba(201,160,74,0.6)" stroke-width="0.8"/><path d="M5 36 Q7 28 14 26 Q21 28 23 36Z" fill="rgba(201,100,30,0.4)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><ellipse cx="14" cy="27" rx="6" ry="3" fill="rgba(247,186,60,0.3)"/><path d="M14 24 Q12 16 14 6 Q16 16 14 24Z" fill="rgba(255,160,40,0.8)" filter="blur(1px)"/><ellipse cx="14" cy="8" rx="3" ry="6" fill="rgba(255,200,80,0.9)"/><ellipse cx="14" cy="6" rx="1.5" ry="2" fill="white" opacity="0.7"/></svg>
+  </div>
+  <div class="diya-right">
+    <svg width="28" height="44" viewBox="0 0 28 44"><ellipse cx="14" cy="36" rx="11" ry="6" fill="rgba(201,130,40,0.5)" stroke="rgba(201,160,74,0.6)" stroke-width="0.8"/><path d="M5 36 Q7 28 14 26 Q21 28 23 36Z" fill="rgba(201,100,30,0.4)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><ellipse cx="14" cy="27" rx="6" ry="3" fill="rgba(247,186,60,0.3)"/><path d="M14 24 Q12 16 14 6 Q16 16 14 24Z" fill="rgba(255,160,40,0.8)" filter="blur(1px)"/><ellipse cx="14" cy="8" rx="3" ry="6" fill="rgba(255,200,80,0.9)"/><ellipse cx="14" cy="6" rx="1.5" ry="2" fill="white" opacity="0.7"/></svg>
+    <svg width="28" height="44" viewBox="0 0 28 44"><ellipse cx="14" cy="36" rx="11" ry="6" fill="rgba(201,130,40,0.5)" stroke="rgba(201,160,74,0.6)" stroke-width="0.8"/><path d="M5 36 Q7 28 14 26 Q21 28 23 36Z" fill="rgba(201,100,30,0.4)" stroke="rgba(201,160,74,0.5)" stroke-width="0.5"/><ellipse cx="14" cy="27" rx="6" ry="3" fill="rgba(247,186,60,0.3)"/><path d="M14 24 Q12 16 14 6 Q16 16 14 24Z" fill="rgba(255,160,40,0.8)" filter="blur(1px)"/><ellipse cx="14" cy="8" rx="3" ry="6" fill="rgba(255,200,80,0.9)"/><ellipse cx="14" cy="6" rx="1.5" ry="2" fill="white" opacity="0.7"/></svg>
+  </div>
+
+  <!-- Rings -->
+  <div class="ring" style="width:300px;height:300px;--dur:3s;--del:0s;left:50%;top:50%;margin:-150px 0 0 -150px"></div>
+  <div class="ring" style="width:300px;height:300px;--dur:3s;--del:1s;left:50%;top:50%;margin:-150px 0 0 -150px"></div>
+  <div class="ring" style="width:300px;height:300px;--dur:3s;--del:2s;left:50%;top:50%;margin:-150px 0 0 -150px"></div>
+
+  <div id="hero">
+    <div class="bless-sanskrit" id="hSanskrit">✦ ಶುಭ ವಿವಾಹ ✦</div>
+    <span class="hero-amp" id="hAmp">&</span>
+    <div class="hero-line"><span class="hero-names" id="hBride">Rekha</span></div>
+    <div class="hero-line"><span class="hero-names" id="hGroom">Manoj</span></div>
+    <div class="hero-sub" id="hSub">are getting married</div>
+    <div class="hero-date" id="hDate">15 · 16 &nbsp;·&nbsp; August 2026 &nbsp;·&nbsp; Bengaluru</div>
+  </div>
+
+
+</div>
+
+<!-- ═══════════════ CURTAIN ═══════════════ -->
+<div id="curtain"><div class="curtain-l"></div><div class="curtain-r"></div></div>
+
+<!-- ═══════════════ INVITATION PAGE ═══════════════ -->
+<div id="page">
+  <canvas id="page-canvas"></canvas>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div id="card-wrap">
+  <div class="card">
+  <div class="card-inner" id="cardInner">
+
+<div class="gold-rule"></div>
+    <div class="tag-line">— Wedding Invitation —</div>
+    <div class="bless-text">Together with their families, joyfully invite you<br>to witness and bless their union</div>
+
+    <div class="name-block">
+      <span class="bride-name">Rekha M</span>
+      <span class="card-amp">&amp;</span>
+      <span class="groom-name">K C Manoj</span>
+    </div>
+
+<div class="mandala-wrap">
+      <div class="mandala-line"></div>
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="28" stroke="rgba(201,160,74,0.3)" stroke-width="0.5"/>
+        <circle cx="30" cy="30" r="20" stroke="rgba(201,160,74,0.4)" stroke-width="0.5"/>
+        <circle cx="30" cy="30" r="12" stroke="rgba(232,160,180,0.5)" stroke-width="0.5"/>
+        <circle cx="30" cy="30" r="5" fill="rgba(201,160,74,0.6)"/>
+        <g stroke="rgba(201,160,74,0.5)" stroke-width="0.5">
+          <line x1="30" y1="2" x2="30" y2="58"/>
+          <line x1="2" y1="30" x2="58" y2="30"/>
+          <line x1="10" y1="10" x2="50" y2="50"/>
+          <line x1="50" y1="10" x2="10" y2="50"/>
+        </g>
+        <g fill="rgba(232,160,180,0.7)">
+          <circle cx="30" cy="9" r="2.5"/>
+          <circle cx="30" cy="51" r="2.5"/>
+          <circle cx="9" cy="30" r="2.5"/>
+          <circle cx="51" cy="30" r="2.5"/>
+          <circle cx="13.8" cy="13.8" r="2"/>
+          <circle cx="46.2" cy="13.8" r="2"/>
+          <circle cx="13.8" cy="46.2" r="2"/>
+          <circle cx="46.2" cy="46.2" r="2"/>
+        </g>
+        <g fill="rgba(247,216,122,0.8)">
+          <polygon points="30,22 32,27 30,26 28,27"/>
+          <polygon points="30,38 32,33 30,34 28,33"/>
+          <polygon points="22,30 27,28 26,30 27,32"/>
+          <polygon points="38,30 33,28 34,30 33,32"/>
+        </g>
+      </svg>
+      <div class="mandala-line rev"></div>
+    </div>
+
+    <div class="events-grid">
+      <div class="ev">
+        <span class="ev-icon">🥂</span>
+        <div class="ev-label">Event One</div>
+        <div class="ev-title">Reception</div>
+        <div class="ev-date">Saturday<br>15th August 2026</div>
+        <div class="ev-time">07:00 PM onwards</div>
+      </div>
+      <div class="ev">
+        <span class="ev-icon">🪷</span>
+        <div class="ev-label">Event Two</div>
+        <div class="ev-title">Muhurtham</div>
+        <div class="ev-date">Sunday<br>16th August 2026</div>
+        <div class="ev-time">09:15 AM – 10:15 AM</div>
+      </div>
+    </div>
+
+    <div class="venue-block">
+      <div class="venue-name">T T K Leisures &amp; Lawns</div>
+      <div class="venue-city">Bengaluru, Karnataka</div>
+      <a class="map-btn" href="https://maps.app.goo.gl/rTKfmW8FVyPyEnQo7" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Get Directions
+      </a>
+    </div>
+
+    <div class="gold-rule"></div>
+    <div class="footer-msg">Your presence and blessings fill our hearts with joy.<br><em>With love — Rekha &amp; Manoj</em></div>
+
+  </div>
+  </div>
+  </div>
+</div>
+
+<script>
+// ══════════ STARS ══════════
+(function(){
+  var s=document.getElementById('stars');
+  for(var i=0;i<180;i++){
+    var d=document.createElement('div');
+    var sz=Math.random()<0.7?1:Math.random()<0.7?1.5:2.5;
+    d.className='star';
+    d.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;--d:'+(1.5+Math.random()*3)+'s;animation-delay:'+(Math.random()*3)+'s;opacity:'+(0.2+Math.random()*0.6);
+    s.appendChild(d);
+  }
+})();
+
+// ══════════ FIREWORKS ENGINE ══════════
+var fwCanvas=document.getElementById('fw');
+var fwCtx=fwCanvas.getContext('2d');
+var W,H;
+function resizeFW(){W=fwCanvas.width=window.innerWidth;H=fwCanvas.height=window.innerHeight}
+resizeFW();window.addEventListener('resize',resizeFW);
+
+var rockets=[],particles=[],glitters=[];
+var PALETTES=[
+  ['#ff6b9d','#ffd93d','#ff6b6b','#ffb347'],
+  ['#a78bfa','#f472b6','#c084fc','#e879f9'],
+  ['#fbbf24','#f59e0b','#fcd34d','#fef3c7'],
+  ['#34d399','#6ee7b7','#10b981','#d1fae5'],
+  ['#60a5fa','#93c5fd','#3b82f6','#bfdbfe'],
+  ['#f9a8d4','#fbcfe8','#ec4899','#fce7f3'],
+  ['#fff','#ffe4b5','#ffd700','#f5deb3'],
+];
+
+function rand(a,b){return a+(b-a)*Math.random()}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function launchRocket(forced){
+  var x=forced?W/2:rand(W*0.1,W*0.9);
+  var ty=forced?rand(H*0.15,H*0.35):rand(H*0.08,H*0.5);
+  var pal=pick(PALETTES);
+  var type=pick(['chrys','willow','ring','peony','strobe','double']);
+  rockets.push({x:x,y:H+20,vy:-rand(12,20),targetY:ty,pal:pal,type:type,trail:[]});
+}
+
+function explode(x,y,pal,type){
+  if(type==='double'){explodeCore(x,y,pick(PALETTES),'chrys');setTimeout(function(){explodeCore(x,y,pick(PALETTES),'ring')},120);return;}
+  explodeCore(x,y,pal,type);
+}
+
+function explodeCore(x,y,pal,type){
+  var count=type==='strobe'?60:type==='ring'?55:rand(90,140)|0;
+  for(var i=0;i<count;i++){
+    var angle,speed,gr,life,decay,tail,twinkle=false;
+    if(type==='chrys'){angle=Math.random()*Math.PI*2;speed=rand(2,8);gr=rand(0.05,0.12);life=rand(0.7,1);decay=rand(0.012,0.022);tail=true;}
+    else if(type==='willow'){angle=Math.random()*Math.PI*2;speed=rand(1,6);gr=rand(0.15,0.3);life=rand(0.8,1.2);decay=rand(0.008,0.015);tail=true;}
+    else if(type==='ring'){angle=(i/count)*Math.PI*2;speed=rand(4,6);gr=rand(0.03,0.06);life=rand(0.5,0.8);decay=rand(0.018,0.03);tail=false;}
+    else if(type==='peony'){angle=Math.random()*Math.PI*2;speed=rand(3,7);gr=rand(0.04,0.08);life=rand(0.6,0.9);decay=rand(0.015,0.025);tail=false;}
+    else{angle=Math.random()*Math.PI*2;speed=rand(2,9);gr=rand(0.04,0.1);life=rand(0.3,0.6);decay=rand(0.04,0.08);tail=false;twinkle=true;}
+    particles.push({x:x,y:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,life:life,decay:decay,r:rand(1.5,3),color:pick(pal),gravity:gr,trail:[],hasTail:tail,twinkle:twinkle,twinklePhase:Math.random()*Math.PI*2});
+  }
+  for(var g=0;g<30;g++){
+    var ga=(g/30)*Math.PI*2;
+    glitters.push({x:x,y:y,vx:Math.cos(ga)*rand(0.5,2),vy:Math.sin(ga)*rand(0.5,2),alpha:1,decay:0.04,r:rand(1,2.5)});
+  }
+}
+
+var running=true,lastLaunch=0,launchGap=rand(300,600),frameCount=0;
+
+function fwLoop(ts){
+  if(!running)return;
+  frameCount++;
+  fwCtx.fillStyle='rgba(6,2,15,0.2)';
+  fwCtx.fillRect(0,0,W,H);
+  if(ts-lastLaunch>launchGap){
+    launchRocket(false);
+    if(Math.random()<0.35)setTimeout(function(){launchRocket(false)},80+Math.random()*200);
+    lastLaunch=ts;launchGap=rand(220,550);
+  }
+  for(var i=rockets.length-1;i>=0;i--){
+    var r=rockets[i];
+    r.trail.push({x:r.x,y:r.y});
+    if(r.trail.length>14)r.trail.shift();
+    for(var t=0;t<r.trail.length;t++){var a=(t/r.trail.length);fwCtx.beginPath();fwCtx.arc(r.trail[t].x,r.trail[t].y,a*2.5,0,Math.PI*2);fwCtx.fillStyle='rgba(255,200,80,'+a*0.7+')';fwCtx.fill();}
+    fwCtx.beginPath();fwCtx.arc(r.x,r.y,3.5,0,Math.PI*2);fwCtx.fillStyle='#ffe566';fwCtx.fill();
+    r.y+=r.vy;r.vy+=0.28;
+    if(r.y<=r.targetY){explode(r.x,r.y,r.pal,r.type);rockets.splice(i,1);}
+  }
+  for(var i=particles.length-1;i>=0;i--){
+    var p=particles[i];
+    if(p.hasTail){p.trail.push({x:p.x,y:p.y});if(p.trail.length>7)p.trail.shift();for(var t=0;t<p.trail.length-1;t++){fwCtx.beginPath();fwCtx.moveTo(p.trail[t].x,p.trail[t].y);fwCtx.lineTo(p.trail[t+1].x,p.trail[t+1].y);fwCtx.globalAlpha=(t/p.trail.length)*p.alpha*0.35;fwCtx.strokeStyle=p.color;fwCtx.lineWidth=1;fwCtx.stroke();}}
+    var a=p.twinkle?p.alpha*(0.5+0.5*Math.sin(frameCount*0.2+p.twinklePhase)):p.alpha;
+    fwCtx.globalAlpha=Math.max(0,a);fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.r*Math.max(0.1,p.alpha),0,Math.PI*2);fwCtx.fillStyle=p.color;fwCtx.fill();fwCtx.globalAlpha=1;
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.vx*=0.98;p.alpha-=p.decay;
+    if(p.alpha<=0)particles.splice(i,1);
+  }
+  for(var i=glitters.length-1;i>=0;i--){
+    var g=glitters[i];fwCtx.globalAlpha=g.alpha;fwCtx.beginPath();fwCtx.arc(g.x,g.y,g.r,0,Math.PI*2);fwCtx.fillStyle='#ffd700';fwCtx.fill();fwCtx.globalAlpha=1;
+    g.x+=g.vx;g.y+=g.vy;g.alpha-=g.decay;if(g.alpha<=0)glitters.splice(i,1);
+  }
+  requestAnimationFrame(fwLoop);
+}
+requestAnimationFrame(fwLoop);
+
+// Initial burst
+for(var i=0;i<8;i++)setTimeout(function(){launchRocket(false)},i*120);
+
+// Stagger hero text in
+setTimeout(function(){document.getElementById('ganeshaWrap').classList.add('show')},200);
+setTimeout(function(){document.getElementById('hSanskrit').style.cssText='opacity:1;transform:translateY(0)'},300);
+setTimeout(function(){document.getElementById('hAmp').style.cssText='opacity:1;transform:scale(1)'},600);
+setTimeout(function(){document.getElementById('hBride').style.cssText='opacity:1;transform:translateY(0)'},900);
+setTimeout(function(){document.getElementById('hGroom').style.cssText='opacity:1;transform:translateY(0)'},1200);
+setTimeout(function(){document.getElementById('hSub').style.cssText='opacity:1;transform:translateY(0)'},1700);
+setTimeout(function(){document.getElementById('hDate').style.cssText='opacity:1'},2100);
+
+
+// ══════════ AUTO OPEN AFTER 4s (2s after all text is revealed) ══════════
+var opened=false;
+function openCard(){
+  if(opened)return;opened=true;
+  var curtain=document.getElementById('curtain');
+  curtain.classList.add('close');
+  setTimeout(function(){
+    running=false;
+    document.getElementById('intro').style.display='none';
+    document.getElementById('page').classList.add('visible');
+    startPageEffects();
+    curtain.classList.remove('close');
+    curtain.classList.add('open');
+    setTimeout(function(){
+      curtain.classList.remove('open');
+      setTimeout(function(){document.getElementById('cardInner').classList.add('animated')},200);
+    },900);
+  },700);
+}
+
+// Auto-open 2 seconds after page load (gives time for text to appear, then opens)
+setTimeout(openCard, 4500);
+
+// ══════════ PAGE AMBIENT PARTICLES ══════════
+function startPageEffects(){
+  var c=document.getElementById('page-canvas');
+  var cx=c.getContext('2d');
+  function rsz(){c.width=window.innerWidth;c.height=window.innerHeight}
+  rsz();window.addEventListener('resize',rsz);
+  var pts=[];
+  for(var i=0;i<60;i++){pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vy:-rand(0.2,0.8),vx:rand(-0.2,0.2),alpha:rand(0.1,0.5),r:rand(1,3),color:Math.random()<0.5?'#ffd700':'#e8a0b4'});}
+  var colors=['#e8a0b4','#f7d87a','#c084fc','#fda4af','#ffd700'];
+  for(var p=0;p<18;p++){
+    var el=document.createElement('div');
+    el.className='petal';
+    var sz=rand(8,16);
+    var emoji=['🌸','🌺','🌼','✿','❋'];
+    el.style.cssText='font-size:'+sz+'px;left:'+(Math.random()*100)+'vw;top:'+(-sz)+'px;animation-duration:'+(10+Math.random()*14)+'s;animation-delay:'+(-Math.random()*14)+'s';
+    el.textContent=emoji[Math.floor(Math.random()*emoji.length)];
+    document.body.appendChild(el);
+  }
+  var pgParts=[];
+  function pgBurst(){
+    var x=rand(window.innerWidth*0.1,window.innerWidth*0.9);
+    var y=rand(50,window.innerHeight*0.4);
+    var pal=pick(PALETTES);
+    for(var i=0;i<50;i++){var a=Math.random()*Math.PI*2,sp=rand(1,5);pgParts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,alpha:1,decay:rand(0.02,0.04),r:rand(1,2.5),color:pick(pal),gravity:0.06});}
+  }
+  setInterval(pgBurst,2200);
+  function pgLoop(){
+    cx.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<pts.length;i++){var p=pts[i];cx.globalAlpha=p.alpha*(0.5+0.5*Math.sin(Date.now()*0.001+i));cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.color;cx.fill();p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=c.height+10;p.x=Math.random()*c.width;}}
+    for(var i=pgParts.length-1;i>=0;i--){var p=pgParts[i];cx.globalAlpha=p.alpha;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.color;cx.fill();p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.vx*=0.97;p.alpha-=p.decay;if(p.alpha<=0)pgParts.splice(i,1);}
+    cx.globalAlpha=1;requestAnimationFrame(pgLoop);
+  }
+  pgLoop();
+}
+</script>
+</body>
+</html>
